@@ -6,7 +6,7 @@ An automated audit of a university's **fixed-tuition program** records in the El
 
 ## The problem
 
-Under a fixed-tuition (tuition guarantee) program, in-state undergraduates keep the same tuition rate for up to 8 active semesters. Each student is assigned a cohort code (for example `FT1718`) that sets their rate. Over time, that code has to stay right as students:
+North Carolina state law (N.C. Gen. Stat. § 116-143.9, in effect from Fall 2016) requires UNC System institutions to guarantee in-state undergraduates a fixed tuition rate for up to 8 semesters of continuous enrollment. Because the guarantee is set by statute, errors are compliance problems as well as billing ones: a student charged the wrong rate is either overcharged against the law or undercharged at the institution's expense. Each student is assigned a cohort code (for example `FT1718`) that sets their rate. Over time, that code has to stay right as students:
 
 - transfer in with prior credit (which uses up part of the 8-term window),
 - have transfer credit **added after they enroll**. Some programs award a large block of transfer credit only once the student finishes certain coursework at the university; nursing is the biggest example. That credit retroactively uses up more of the student's 8-term window, which can move their expiration date and invalidate codes that were correct when assigned,
