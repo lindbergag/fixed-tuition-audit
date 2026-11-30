@@ -9,6 +9,7 @@ An automated audit of a university's **fixed-tuition program** records in the El
 Under a fixed-tuition (tuition guarantee) program, in-state undergraduates keep the same tuition rate for up to 8 active semesters. Each student is assigned a cohort code (for example `FT1718`) that sets their rate. Over time, that code has to stay right as students:
 
 - transfer in with prior credit (which uses up part of the 8-term window),
+- have transfer credit **added after they enroll**. Some programs award a large block of transfer credit only once the student finishes certain coursework at the university; nursing is the biggest example. That credit retroactively uses up more of the student's 8-term window, which can move their expiration date and invalidate codes that were correct when assigned,
 - take breaks in enrollment (continuous-enrollment rules),
 - graduate or start a second degree, or
 - use up their 8 terms.
@@ -20,7 +21,7 @@ Keeping these codes right by hand across years of terms and thousands of student
 1. **Extract:** 7 Banner tables are pulled with SQL through `oracledb` and SQLAlchemy: registration (`SFRSTCR`), student level/type/residency (`SGBSTDN`), degrees (`SHRDGMR`), transfer hours (`SHRLGPA`), second-degree attributes (`SGRSATT`), existing cohorts (`SGRCHRT`) and IDs (`SPRIDEN`).
 2. **Define the population:** in-state undergraduates who are new, transfer or re-admit students, registered in Fall 2016 or later, not second-degree students, and not yet graduated.
 3. **Rebuild each student's term history:** effective-dated records are lined up with registered terms using `pd.merge_asof`, so each term carries the attributes that were in force at the time.
-4. **Count active terms:** a running count of qualifying semesters per student. Transfer credit is converted into "used" semesters (15 credit hours = 1 term).
+4. **Count active terms:** a running count of qualifying semesters per student. Transfer credit is converted into "used" semesters (15 credit hours = 1 term). Transfer hours are read from the student's current record on every run and applied to their whole history. So when credit is awarded late (for example, nursing credit granted after required coursework), the next run recalculates the student's term counts and expiration and flags any cohort code that is now wrong.
 5. **Apply the inactivation rules:**
    - `FTEX`: expired, more than 8 active terms
    - `FTIN`: ineligible because the student graduated, started a second degree or moved to graduate level
