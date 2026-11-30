@@ -16,6 +16,10 @@ North Carolina state law (N.C. Gen. Stat. § 116-143.9, in effect from Fall 2016
 
 Keeping these codes right by hand across years of terms and thousands of students is error-prone. This project rebuilds the expected state from the source data and flags every mismatch.
 
+## Impact
+
+The first full run found errors in **every term** since the program began. In total it identified **tens of thousands of records** that needed correcting, which were cleaned up through bulk-loadable correction files instead of by hand. Each later run catches new mismatches as student records change.
+
 ## Approach
 
 1. **Extract:** 7 Banner tables are pulled with SQL through `oracledb` and SQLAlchemy: registration (`SFRSTCR`), student level/type/residency (`SGBSTDN`), degrees (`SHRDGMR`), transfer hours (`SHRLGPA`), second-degree attributes (`SGRSATT`), existing cohorts (`SGRCHRT`) and IDs (`SPRIDEN`).
