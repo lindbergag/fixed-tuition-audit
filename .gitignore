@@ -1,0 +1,9 @@
+# Never commit student data or credentials
+*.csv
+*.xlsx
+.env
+deletes/
+inactivations/
+*cleanup/
+.ipynb_checkpoints/
+__pycache__/
